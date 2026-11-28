@@ -46,15 +46,16 @@
 
         <div class="campo">
           <label for="categoria">Categoria</label>
-          <input
-            type="text"
-            id="categoria"
-            name="categoria"
-            placeholder="Ex.: Móveis"
-            minlength="2"
-            maxlength="60"
-            required
-          >
+          <select id="categoria" name="categoria" required>
+            <option value="">Selecione uma categoria</option>
+            <option value="Brinquedos">Brinquedos</option>
+            <option value="Móveis">Móveis</option>
+            <option value="Roupas">Roupas</option>
+            <option value="Eletrodomésticos">Eletrodomésticos</option>
+            <option value="Ferramentas">Ferramentas</option>
+            <option value="Utensílios">Utensílios</option>
+            <option value="Outros">Outros</option>
+          </select>
         </div>
 
         <div class="campo">
