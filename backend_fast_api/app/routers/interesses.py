@@ -7,7 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.db import get_session
 from app.core.security import usuario_atual
 from app.models import Anuncio, Interesse, Item, Pessoa
-from app.schemas import InteresseCreate
+from app.schemas import InteresseCreate, InteresseRespostaCreate
 
 router = APIRouter(tags=["interesses"])
 
@@ -56,10 +56,31 @@ async def recebidos(
         {
             "id": i.id, "anuncio_id": i.anuncio_id, "anuncio_titulo": titulo,
             "solicitante_nome": nome, "mensagem": i.mensagem,
+            "resposta": i.resposta,
             "status": i.status, "criado_em": i.criado_em,
         }
         for i, titulo, nome in linhas
     ]
+
+
+@router.patch("/interesses/{interesse_id}/responder")
+async def responder(
+    interesse_id: uuid.UUID,
+    dados: InteresseRespostaCreate,
+    pessoa_id: uuid.UUID = Depends(usuario_atual),
+    db: AsyncSession = Depends(get_session),
+):
+    interesse = await db.get(Interesse, interesse_id)
+    if not interesse:
+        raise HTTPException(404, "Interesse não encontrado")
+
+    anuncio = await db.get(Anuncio, interesse.anuncio_id)
+    if anuncio.doador_id != pessoa_id:
+        raise HTTPException(403, "Apenas o doador pode responder ao pedido")
+
+    interesse.resposta = dados.resposta
+    await db.commit()
+    return {"id": interesse.id, "resposta": interesse.resposta}
 
 
 @router.get("/interesses/enviados")
@@ -77,7 +98,8 @@ async def enviados(
     return [
         {
             "id": i.id, "anuncio_id": i.anuncio_id, "anuncio_titulo": titulo,
-            "mensagem": i.mensagem, "status": i.status, "criado_em": i.criado_em,
+            "mensagem": i.mensagem, "resposta": i.resposta,
+            "status": i.status, "criado_em": i.criado_em,
         }
         for i, titulo in linhas
     ]
@@ -134,3 +156,31 @@ async def recusar(
     interesse.status = "recusado"
     await db.commit()
     return {"status": "recusado"}
+
+
+@router.post("/interesses/{interesse_id}/desfazer-aceite")
+async def desfazer_aceite(
+    interesse_id: uuid.UUID,
+    pessoa_id: uuid.UUID = Depends(usuario_atual),
+    db: AsyncSession = Depends(get_session),
+):
+    interesse = await db.get(Interesse, interesse_id)
+    if not interesse:
+        raise HTTPException(404, "Interesse não encontrado")
+
+    anuncio = await db.get(Anuncio, interesse.anuncio_id)
+    if anuncio.doador_id != pessoa_id:
+        raise HTTPException(403, "Apenas o doador pode desfazer a aceitação")
+    if interesse.status != "aceito" or anuncio.status != "reservado":
+        raise HTTPException(409, "Este pedido não possui uma aceitação ativa")
+
+    item = await db.get(Item, anuncio.item_id)
+    if not item:
+        raise HTTPException(409, "O item deste anúncio não foi encontrado")
+
+    interesse.status = "pendente"
+    anuncio.status = "ativo"
+    item.recebedor_id = None
+    item.disponivel = True
+    await db.commit()
+    return {"status": interesse.status, "anuncio_status": anuncio.status}

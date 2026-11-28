@@ -31,18 +31,24 @@ class AnuncioCreate(BaseModel):
 class AnuncioUpdate(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
     titulo: str | None = Field(default=None, min_length=3, max_length=120)
-    descricao: str | None = None
+    descricao: str | None = Field(default=None, max_length=2000)
     cidade: str | None = Field(default=None, min_length=1, max_length=80)
     bairro: str | None = Field(default=None, max_length=80)
     categoria: str | None = Field(default=None, max_length=60)
     estado_conservacao: Literal["novo", "bom", "regular"] | None = None
-    quantidade: int | None = Field(default=None, ge=1)
+    quantidade: int | None = Field(default=None, ge=1, le=1000)
+    imagens: list[str] | None = None
     status: Literal["ativo", "concluido", "cancelado"] | None = None
 
 
 class InteresseCreate(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
     mensagem: str | None = Field(default=None, max_length=500)
+
+
+class InteresseRespostaCreate(BaseModel):
+    model_config = ConfigDict(str_strip_whitespace=True)
+    resposta: str = Field(min_length=1, max_length=500)
 
 
 class UsuarioCadastro(BaseModel):

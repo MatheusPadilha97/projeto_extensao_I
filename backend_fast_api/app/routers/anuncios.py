@@ -10,7 +10,7 @@ from app.schemas import AnuncioCreate, AnuncioUpdate
 
 router = APIRouter(prefix="/anuncios", tags=["anúncios"])
 
-CAMPOS_ANUNCIO = {"titulo", "descricao", "cidade", "bairro"}
+CAMPOS_ANUNCIO = {"titulo", "descricao", "cidade", "bairro", "imagens"}
 
 # status atual -> status para os quais o doador pode mudar
 TRANSICOES = {
@@ -28,7 +28,8 @@ async def listar_anuncios(
 ):
     consulta = """
         select id, titulo, descricao, cidade, bairro, status, publicado_em,
-               categoria, estado_conservacao, quantidade, doador_id, doador_nome
+               categoria, estado_conservacao, quantidade, doador_id, doador_nome,
+               imagens
         from anuncios_publicos
     """
     parametros = {}
@@ -107,6 +108,17 @@ async def editar_anuncio(
     campos = dados.model_dump(exclude_none=True)
     novo_status = campos.pop("status", None)
 
+    imagens = campos.get("imagens")
+    if imagens is not None:
+        prefixo = f"{pessoa_id}/{anuncio.id}/"
+        if len(set(imagens)) != len(imagens) or any(
+            not caminho.startswith(prefixo)
+            or len(caminho.split("/")) != 3
+            or caminho.split("/")[-1] in {"", ".", ".."}
+            for caminho in imagens
+        ):
+            raise HTTPException(422, "Os caminhos das imagens não pertencem a este anúncio")
+
     item = await db.get(Item, anuncio.item_id)
     for nome, valor in campos.items():
         alvo = anuncio if nome in CAMPOS_ANUNCIO else item
@@ -148,7 +160,28 @@ async def meus_anuncios(
         {
             "id": a.id, "titulo": a.titulo, "status": a.status, "cidade": a.cidade,
             "categoria": i.categoria, "quantidade": i.quantidade,
-            "publicado_em": a.publicado_em,
+            "publicado_em": a.publicado_em, "imagens": a.imagens,
         }
         for a, i in linhas
     ]
+
+
+@router.get("/{anuncio_id}")
+async def obter_anuncio_publico(
+    anuncio_id: uuid.UUID,
+    db: AsyncSession = Depends(get_session),
+):
+    resultado = await db.execute(
+        text("""
+            select id, titulo, descricao, cidade, bairro, status, publicado_em,
+                   categoria, estado_conservacao, quantidade, doador_id, doador_nome,
+                   imagens
+            from anuncios_publicos
+            where id = :anuncio_id
+        """),
+        {"anuncio_id": anuncio_id},
+    )
+    anuncio = resultado.mappings().first()
+    if anuncio is None:
+        raise HTTPException(404, "Anúncio não encontrado")
+    return dict(anuncio)

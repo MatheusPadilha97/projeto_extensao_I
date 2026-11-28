@@ -1,6 +1,7 @@
 import uuid
 from datetime import date, datetime
-from sqlalchemy import CheckConstraint, DateTime, ForeignKey, String, Text, UniqueConstraint, func
+from sqlalchemy import CheckConstraint, DateTime, ForeignKey, String, Text, UniqueConstraint, func, text
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 class Base(DeclarativeBase):
@@ -40,6 +41,9 @@ class Anuncio(Base):
     bairro: Mapped[str | None] = mapped_column(String(80))
     status: Mapped[str] = mapped_column(String(20), default="ativo")
     publicado_em: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    imagens: Mapped[list[str]] = mapped_column(
+        JSONB, nullable=False, default=list, server_default=text("'[]'::jsonb")
+    )
     __table_args__ = (
         CheckConstraint("status in ('ativo','reservado','concluido','cancelado')", name="ck_anuncio_status"),
     )
@@ -56,6 +60,7 @@ class Interesse(Base):
     anuncio_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("anuncios.id", ondelete="CASCADE"), index=True)
     solicitante_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("pessoas.id", ondelete="CASCADE"))
     mensagem: Mapped[str | None] = mapped_column(Text)
+    resposta: Mapped[str | None] = mapped_column(Text)
     status: Mapped[str] = mapped_column(String(20), default="pendente")
     criado_em: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     __table_args__ = (
