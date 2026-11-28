@@ -385,6 +385,77 @@ button {
 .item-conta p {
   color: var(--texto-suave);
   font-size: 13px;
+  white-space: pre-line;
+}
+
+.item-conta-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.item-conta-controles {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 12px;
+}
+
+.form-resposta-pedido {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+}
+
+.aviso-responsabilidade {
+  color: var(--texto-suave);
+  font-size: 12px;
+}
+
+.form-resposta-pedido textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  background: rgba(180, 224, 176, 0.795);
+  color: #023110;
+  font: inherit;
+  resize: vertical;
+}
+
+
+.botao-acao-conta {
+  padding: 8px 12px;
+  border: 1px solid var(--borda);
+  border-radius: 20px;
+  color: var(--branco);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.botao-aceitar {
+  background: rgba(5, 168, 40, 0.65);
+}
+
+.botao-editar-anuncio {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(5, 168, 40, 0.65);
+  text-decoration: none;
+}
+
+.botao-editar-anuncio:hover {
+  background: rgba(5, 168, 40, 0.85);
+}
+
+.botao-recusar,
+.botao-cancelar {
+  background: rgba(180, 35, 35, 0.45);
+}
+
+.botao-acao-conta:disabled {
+  cursor: wait;
+  opacity: 0.6;
 }
 
 .item-conta-meta {

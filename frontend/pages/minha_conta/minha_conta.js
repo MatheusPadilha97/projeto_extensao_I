@@ -210,19 +210,221 @@ async function carregarMeusAnuncios() {
 
     container.replaceChildren();
     anuncios.forEach((anuncio) => {
-      container.appendChild(
-        criarItemConta(
-          anuncio.titulo,
-          `${anuncio.categoria} • ${anuncio.quantidade} unidade(s)`,
-          [anuncio.status, anuncio.cidade]
-        )
+      const item = criarItemConta(
+        anuncio.titulo,
+        `${anuncio.categoria} • ${anuncio.quantidade} unidade(s)`,
+        [anuncio.status, anuncio.cidade]
       );
+
+      if (["ativo", "reservado"].includes(anuncio.status)) {
+        const acoes = document.createElement("div");
+        acoes.className = "item-conta-acoes";
+
+        const linkDetalhes = document.createElement("a");
+        linkDetalhes.href =
+          `../detalhe_anuncio/detalhe_anuncio.html?id=${encodeURIComponent(anuncio.id)}`;
+        linkDetalhes.className = "botao-acao-conta botao-editar-anuncio";
+        linkDetalhes.textContent = "Ver / editar anúncio";
+
+        const botaoCancelar = document.createElement("button");
+        botaoCancelar.type = "button";
+        botaoCancelar.className = "botao-acao-conta botao-cancelar";
+        botaoCancelar.textContent = "Cancelar anúncio";
+        botaoCancelar.addEventListener("click", () => {
+          cancelarAnuncio(anuncio.id, anuncio.titulo, botaoCancelar);
+        });
+
+        acoes.append(linkDetalhes, botaoCancelar);
+        item.appendChild(acoes);
+      }
+
+      container.appendChild(item);
     });
   } catch (erro) {
     exibirEstadoVazio(
       container,
       "⚠️",
       "Não foi possível carregar seus anúncios",
+      erro.message
+    );
+  }
+}
+
+async function cancelarAnuncio(anuncioId, titulo, botao) {
+  if (!window.confirm(`Deseja cancelar o anúncio "${titulo}"?`)) return;
+
+  botao.disabled = true;
+  try {
+    await chamarApi(`/anuncios/${encodeURIComponent(anuncioId)}`, {
+      method: "DELETE"
+    });
+    await Promise.all([carregarMeusAnuncios(), carregarPedidosRecebidos()]);
+  } catch (erro) {
+    botao.disabled = false;
+    const mensagem = document.createElement("p");
+    mensagem.textContent = `Não foi possível cancelar o anúncio: ${erro.message}`;
+    botao.parentElement.appendChild(mensagem);
+  }
+}
+
+async function tratarPedido(interesseId, decisao, botao) {
+  botao.disabled = true;
+  try {
+    await chamarApi(`/interesses/${encodeURIComponent(interesseId)}/${decisao}`, {
+      method: "POST"
+    });
+    await Promise.all([carregarPedidosRecebidos(), carregarMeusAnuncios()]);
+  } catch (erro) {
+    botao.disabled = false;
+    const mensagem = document.createElement("p");
+    mensagem.textContent = `Não foi possível ${decisao} o pedido: ${erro.message}`;
+    botao.parentElement.parentElement.appendChild(mensagem);
+  }
+}
+
+async function desfazerAceite(interesseId, titulo, botao) {
+  if (!window.confirm(
+    `Deseja remover a aceitação de "${titulo}" e reativar o anúncio?`
+  )) return;
+
+  botao.disabled = true;
+  try {
+    await chamarApi(
+      `/interesses/${encodeURIComponent(interesseId)}/desfazer-aceite`,
+      { method: "POST" }
+    );
+    await Promise.all([carregarPedidosRecebidos(), carregarMeusAnuncios()]);
+  } catch (erro) {
+    botao.disabled = false;
+    const mensagem = document.createElement("p");
+    mensagem.textContent = `Não foi possível reativar o anúncio: ${erro.message}`;
+    botao.parentElement.appendChild(mensagem);
+  }
+}
+
+async function responderPedido(interesseId, resposta, botao) {
+  botao.disabled = true;
+  try {
+    await chamarApi(`/interesses/${encodeURIComponent(interesseId)}/responder`, {
+      method: "PATCH",
+      body: JSON.stringify({ resposta })
+    });
+    await carregarPedidosRecebidos();
+  } catch (erro) {
+    botao.disabled = false;
+    const mensagem = document.createElement("p");
+    mensagem.textContent = `Não foi possível enviar a resposta: ${erro.message}`;
+    botao.parentElement.appendChild(mensagem);
+  }
+}
+
+async function carregarPedidosRecebidos() {
+  const container = document.getElementById("lista-pedidos-recebidos");
+
+  try {
+    const pedidos = await chamarApi("/interesses/recebidos");
+    if (!pedidos.length) {
+      exibirEstadoVazio(
+        container,
+        "📋",
+        "Nenhum pedido para exibir",
+        "Os interesses nos seus anúncios aparecerão aqui."
+      );
+      return;
+    }
+
+    container.replaceChildren();
+    pedidos.forEach((pedido) => {
+      const partesDescricao = [
+        `Solicitante: ${pedido.solicitante_nome}`,
+        `Solicitação: ${pedido.mensagem || "Sem mensagem."}`
+      ];
+      if (pedido.resposta) {
+        partesDescricao.push(`Sua resposta: ${pedido.resposta}`);
+      }
+
+      const item = criarItemConta(
+        pedido.anuncio_titulo,
+        partesDescricao.join("\n"),
+        [pedido.status]
+      );
+
+      const controles = document.createElement("div");
+      controles.className = "item-conta-controles";
+
+      if (pedido.status === "pendente") {
+        const acoes = document.createElement("div");
+        acoes.className = "item-conta-acoes";
+
+        const botaoAceitar = document.createElement("button");
+        botaoAceitar.type = "button";
+        botaoAceitar.className = "botao-acao-conta botao-aceitar";
+        botaoAceitar.textContent = "Aceitar";
+        botaoAceitar.addEventListener("click", () => {
+          tratarPedido(pedido.id, "aceitar", botaoAceitar);
+        });
+
+        const botaoRecusar = document.createElement("button");
+        botaoRecusar.type = "button";
+        botaoRecusar.className = "botao-acao-conta botao-recusar";
+        botaoRecusar.textContent = "Recusar";
+        botaoRecusar.addEventListener("click", () => {
+          tratarPedido(pedido.id, "recusar", botaoRecusar);
+        });
+
+        acoes.append(botaoAceitar, botaoRecusar);
+        controles.appendChild(acoes);
+      } else if (pedido.status === "aceito") {
+        const acoes = document.createElement("div");
+        acoes.className = "item-conta-acoes";
+
+        const botaoDesfazer = document.createElement("button");
+        botaoDesfazer.type = "button";
+        botaoDesfazer.className = "botao-acao-conta botao-recusar";
+        botaoDesfazer.textContent = "Desfazer aceitação";
+        botaoDesfazer.addEventListener("click", () => {
+          desfazerAceite(pedido.id, pedido.anuncio_titulo, botaoDesfazer);
+        });
+
+        acoes.appendChild(botaoDesfazer);
+        controles.appendChild(acoes);
+      }
+
+      const formularioResposta = document.createElement("form");
+      formularioResposta.className = "form-resposta-pedido";
+      const avisoResponsabilidade = document.createElement("p");
+      avisoResponsabilidade.className = "aviso-responsabilidade";
+      avisoResponsabilidade.textContent =
+        "As informações enviadas são de responsabilidade do usuário.";
+      const campoResposta = document.createElement("textarea");
+      campoResposta.rows = 3;
+      campoResposta.maxLength = 500;
+      campoResposta.required = true;
+      campoResposta.value = pedido.resposta || "";
+      campoResposta.placeholder = "Escreva uma resposta ao solicitante.";
+      campoResposta.setAttribute("aria-label", "Resposta ao solicitante");
+
+      const botaoResponder = document.createElement("button");
+      botaoResponder.type = "submit";
+      botaoResponder.className = "botao-acao-conta botao-aceitar";
+      botaoResponder.textContent = pedido.resposta ? "Atualizar resposta" : "Enviar resposta";
+
+      formularioResposta.append(avisoResponsabilidade, campoResposta, botaoResponder);
+      formularioResposta.addEventListener("submit", (evento) => {
+        evento.preventDefault();
+        const resposta = campoResposta.value.trim();
+        if (resposta) responderPedido(pedido.id, resposta, botaoResponder);
+      });
+
+      controles.appendChild(formularioResposta);
+      item.appendChild(controles);
+      container.appendChild(item);
+    });
+  } catch (erro) {
+    exibirEstadoVazio(
+      container,
+      "⚠️",
+      "Não foi possível carregar os pedidos recebidos",
       erro.message
     );
   }
@@ -245,10 +447,17 @@ async function carregarMinhasSolicitacoes() {
 
     container.replaceChildren();
     solicitacoes.forEach((solicitacao) => {
+      const partesDescricao = [
+        `Sua mensagem: ${solicitacao.mensagem || "Sem mensagem."}`
+      ];
+      if (solicitacao.resposta) {
+        partesDescricao.push(`Resposta do anunciante: ${solicitacao.resposta}`);
+      }
+
       container.appendChild(
         criarItemConta(
           solicitacao.anuncio_titulo,
-          solicitacao.mensagem || "Solicitação sem mensagem.",
+          partesDescricao.join("\n"),
           [solicitacao.status]
         )
       );
@@ -275,7 +484,7 @@ linksMenu.forEach((link) => {
 
 // Destaca a seção correspondente quando a página é rolada.
 const secoes = document.querySelectorAll(
-  "#perfil, #meus-anuncios, #solicitacoes, #seguranca"
+  "#perfil, #meus-anuncios, #pedidos-recebidos, #solicitacoes, #seguranca"
 );
 
 if ("IntersectionObserver" in window) {
@@ -305,10 +514,8 @@ if ("IntersectionObserver" in window) {
   secoes.forEach((secao) => observador.observe(secao));
 }
 
-// Ações que ainda dependem da autenticação do projeto.
 document.getElementById("botao-senha").addEventListener("click", () => {
-  document.getElementById("mensagem-seguranca").textContent =
-    "A alteração de senha precisa ser conectada ao sistema de autenticação.";
+  window.location.href = "../nova_senha/nova_senha.html";
 });
 
 document.getElementById("botao-sair").addEventListener("click", async () => {
@@ -342,6 +549,7 @@ async function inicializarConta() {
   await Promise.all([
     carregarPerfil(),
     carregarMeusAnuncios(),
+    carregarPedidosRecebidos(),
     carregarMinhasSolicitacoes()
   ]);
 }

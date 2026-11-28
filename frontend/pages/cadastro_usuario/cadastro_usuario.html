@@ -11,25 +11,55 @@
 
     <!-- 1. Estilos Globais -->
     <link rel="stylesheet" href="../../styles/global.css">
-    <link rel="stylesheet" href="../../styles/modal.css" />
-
     <!-- 2. Componentes Reutilizáveis -->
     <link rel="stylesheet" href="../../components/input.css">
     <link rel="stylesheet" href="../../components/button.css">
     <link rel="stylesheet" href="../../styles/validar-senhas.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
     
     <!-- 3. Estilo Específico desta Página -->
     <link rel="stylesheet" href="cadastro_usuario.css">
 </head>
 
 <body>
-    <div id="modal-alerta" class="modal-overlay oculto">
-        <div class="modal-conteudo">
-            <p id="texto-alerta"></p>
-            <button type="button" id="botao-fechar-modal" class="botao-primario">Ok</button>
+    <header class="cabecalho1">
+        <div class="logo-titulo">
+            <div class="portal-logo">
+                <i data-lucide="heart" fill="#ffffff" color="#ffffff" size="28"></i>
+            </div>
+            <div class="portal-titulo">
+                <h1>Doa Fácil</h1>
+                <p>Conectando doações e necessidades</p>
+            </div>
         </div>
-    </div>
-    
+
+        <div class="acoes-header">
+            <a
+                id="entrar-home"
+                href="../login/login.html"
+                class="btn-icone botao-entrar"
+                aria-label="Entrar"
+            >
+                Entrar
+            </a>
+            <a href="../home/home.html" class="btn-icone" aria-label="Página inicial">
+                <svg
+                    class="icone-svg"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                >
+                    <path d="M3 10.5 12 3l9 7.5"></path>
+                    <path d="M5 9.5V20h14V9.5"></path>
+                    <path d="M9 20v-7h6v7"></path>
+                </svg>
+            </a>
+        </div>
+    </header>
     <main class="tela-cadastro">
         <h1 class="tela-cadastro__title">Cadastro - Perfil de Usuário</h1>
 
@@ -199,7 +229,7 @@
 
             <div class="tela-cadastro__botoes">
                 <button type="submit" id="botao-salvar" class="botao-primario">Cadastrar</button>
-                <button type="button" id="botao-cancelar" class="botao-primario">Cancelar</button>
+                <!-- <button type="button" id="botao-cancelar" class="botao-primario">Cancelar</button> -->
             </div>
 
         </form>
@@ -208,4 +238,4 @@
 </body>
 
 <script src="../../pages/cadastro_usuario/cadastro_usuario.js"></script>
-<script src="../../utils/validar_senha.js"></script>
+<script src="../../utils/validar_senha.js" type="module"></script>

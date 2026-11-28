@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detalhes do anúncio | Doa Fácil</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../home/home.css" />
+    <link rel="stylesheet" href="detalhe_anuncio.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="detalhe_anuncio.js" type="module"></script>
+  </head>
+  <body>
+    <header class="cabecalho1">
+      <div class="logo-titulo">
+        <div class="portal-logo" aria-hidden="true">
+          <i data-lucide="heart" fill="#ffffff" color="#ffffff" size="28"></i>
+        </div>
+        <div class="portal-titulo">
+          <h1>Doa Fácil</h1>
+          <p>Conectando doações e necessidades</p>
+        </div>
+      </div>
+
+      <form class="cabecalho-pesquisa" action="../home/home.html" method="get" role="search">
+        <i data-lucide="search" color="#0f172a" aria-hidden="true"></i>
+        <div class="barra-pesquisa">
+          <input
+            type="search"
+            name="q"
+            class="search-input"
+            placeholder="Pesquisar por título ou categoria"
+            aria-label="Pesquisar anúncios por título ou categoria"
+          />
+        </div>
+      </form>
+
+      <nav class="acoes-header" aria-label="Navegação do usuário">
+        <a
+          id="entrar-home"
+          href="../login/login.html"
+          class="btn-icone botao-entrar"
+          aria-label="Entrar"
+        >Entrar</a>
+        <a
+          id="conta-home"
+          href="../minha_conta/minha_conta.html"
+          class="btn-icone apenas-logado"
+          aria-label="Minha conta"
+          title="Minha conta"
+          hidden
+        >
+          <i data-lucide="user-round" aria-hidden="true"></i>
+        </a>
+        <a
+          href="../home/home.html"
+          class="btn-icone"
+          aria-label="Página inicial"
+          title="Página inicial"
+        >
+          <i data-lucide="house" aria-hidden="true"></i>
+        </a>
+      </nav>
+    </header>
+
+    <main class="detalhe-anuncio">
+      <a class="voltar-anuncios" href="../home/home.html">← Voltar aos anúncios</a>
+      <p id="mensagem-carregamento" class="mensagem-detalhe" role="status" aria-live="polite">
+        Carregando anúncio...
+      </p>
+
+      <article id="conteudo-anuncio" hidden>
+        <div id="galeria-imagens" class="galeria-imagens" hidden aria-label="Imagens do anúncio"></div>
+        <h1 id="titulo-anuncio"></h1>
+        <p class="anunciante">Publicado por <strong id="anunciante"></strong></p>
+
+        <dl class="dados-anuncio">
+          <div>
+            <dt>Categoria</dt>
+            <dd id="categoria-anuncio"></dd>
+          </div>
+          <div>
+            <dt>Quantidade</dt>
+            <dd id="quantidade-anuncio"></dd>
+          </div>
+          <div>
+            <dt>Cidade</dt>
+            <dd id="cidade-anuncio"></dd>
+          </div>
+          <div>
+            <dt>Bairro</dt>
+            <dd id="bairro-anuncio"></dd>
+          </div>
+          <div class="descricao-anuncio">
+            <dt>Descrição</dt>
+            <dd id="descricao-anuncio"></dd>
+          </div>
+        </dl>
+
+        <section id="acoes-anunciante" class="acoes-anunciante" hidden>
+          <button type="button" id="botao-editar-anuncio" class="botao-interesse">
+            Editar anúncio
+          </button>
+          <form id="form-editar-anuncio" class="form-editar-anuncio" hidden>
+            <div class="campo-edicao-anuncio">
+              <label for="editar-titulo">Título do anúncio</label>
+              <input id="editar-titulo" type="text" minlength="3" maxlength="120" required>
+            </div>
+            <div class="campo-edicao-anuncio">
+              <label for="editar-categoria">Categoria</label>
+              <select id="editar-categoria" required>
+                <option value="Animais de estimacao">Animais de estimação</option>
+                <option value="Brinquedos">Brinquedos</option>
+                <option value="Eletrodomesticos">Eletrodomésticos</option>
+                <option value="Ferramentas">Ferramentas</option>
+                <option value="Moveis">Móveis</option>
+                <option value="Roupas">Roupas</option>
+                <option value="Informatica">Informática</option>
+                <option value="Utensílios">Utensílios</option>
+                <option value="Outros">Outros</option>
+              </select>
+            </div>
+            <div class="campo-edicao-anuncio">
+              <label for="editar-quantidade">Quantidade</label>
+              <input id="editar-quantidade" type="number" min="1" max="1000" required>
+            </div>
+            <div class="campo-edicao-anuncio">
+              <label for="editar-cidade">Cidade</label>
+              <input id="editar-cidade" type="text" minlength="2" maxlength="80" required>
+            </div>
+            <div class="campo-edicao-anuncio">
+              <label for="editar-bairro">Bairro</label>
+              <input id="editar-bairro" type="text" maxlength="80">
+            </div>
+            <div class="campo-edicao-anuncio campo-edicao-inteiro">
+              <label for="editar-descricao">Descrição</label>
+              <textarea id="editar-descricao" rows="4" maxlength="2000"></textarea>
+            </div>
+            <div class="acoes-edicao-anuncio campo-edicao-inteiro">
+              <button type="submit" class="botao-interesse">Salvar alterações</button>
+              <button type="button" id="botao-cancelar-edicao" class="botao-cancelar-edicao">
+                Cancelar
+              </button>
+            </div>
+          </form>
+          <p id="mensagem-edicao" class="mensagem-edicao" role="status" aria-live="polite"></p>
+        </section>
+
+        <div class="acao-interesse">
+          <form id="form-interesse" class="form-interesse">
+          <div class="campo-mensagem-interesse">
+            <label for="mensagem-solicitacao">Mensagem para o anunciante (opcional)</label>
+            <textarea
+              id="mensagem-solicitacao"
+              maxlength="500"
+              rows="4"
+              placeholder="Escreva sua mensagem de solicitação."
+            ></textarea>
+            <p class="aviso-responsabilidade">
+              Ao enviar, você declara que as informações são verdadeiras e de sua responsabilidade.
+            </p>
+            </div>
+            <button type="submit" id="botao-interesse" class="botao-interesse">
+              Registrar interesse
+            </button>
+          </form>
+          <p id="mensagem-interesse" role="status" aria-live="polite"></p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; 2026 Doa Fácil. Uma iniciativa comunitária.</p>
+    </footer>
+  </body>
+</html>

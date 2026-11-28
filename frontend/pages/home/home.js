@@ -1,4 +1,5 @@
 import { supabase } from "../../services/supabase-client.js";
+import "../../services/notificacoes.js";
 
 const API_URL = "http://localhost:8000";
 const gradeAnuncios = document.getElementById("grade-doacoes");
@@ -58,7 +59,27 @@ function criarCardAnuncio(anuncio) {
   ilustracao.className = "card-ilustracao";
   ilustracao.setAttribute("aria-hidden", "true");
   ilustracao.textContent = "📦";
-  media.append(legenda, ilustracao);
+
+  const caminhoImagem = Array.isArray(anuncio.imagens)
+    ? anuncio.imagens[0]
+    : null;
+  if (caminhoImagem) {
+    const { data: { publicUrl } } = supabase.storage
+      .from("anuncios")
+      .getPublicUrl(caminhoImagem);
+    const imagem = document.createElement("img");
+    imagem.src = publicUrl;
+    imagem.alt = `Imagem de ${anuncio.titulo}`;
+    imagem.loading = "lazy";
+    imagem.addEventListener("error", () => {
+      media.classList.add("card-media--sem-imagem");
+      media.replaceChildren(legenda, ilustracao);
+    }, { once: true });
+    media.classList.remove("card-media--sem-imagem");
+    media.append(imagem, legenda);
+  } else {
+    media.append(legenda, ilustracao);
+  }
 
   const corpo = document.createElement("div");
   corpo.className = "card-corpo";
@@ -77,6 +98,12 @@ function criarCardAnuncio(anuncio) {
   descricao.textContent = anuncio.descricao || "Sem descrição.";
   detalhes.append(categoria, titulo, descricao);
 
+  const linkDetalhes = document.createElement("a");
+  linkDetalhes.className = "card-ver-detalhes";
+  linkDetalhes.href =
+    `../detalhe_anuncio/detalhe_anuncio.html?id=${encodeURIComponent(anuncio.id)}`;
+  linkDetalhes.textContent = "Ver detalhes";
+
   const endereco = [anuncio.bairro, anuncio.cidade].filter(Boolean).join(", ");
   const local = document.createElement("button");
   local.className = "card-local";
@@ -87,7 +114,7 @@ function criarCardAnuncio(anuncio) {
     local.addEventListener("click", () => abrirLocalizacao(endereco));
   }
 
-  corpo.append(detalhes, local);
+  corpo.append(detalhes, linkDetalhes, local);
   card.append(media, corpo);
   return card;
 }

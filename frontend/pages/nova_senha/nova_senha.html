@@ -3,28 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Atualiza Senha - Meu Sistema</title>
-      <!-- 3 linhas para carregar a fonte Inter para o sistema -->
+    <title>Alterar senha | Doa Fácil</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
-
-    <!-- 1. Estilos Globais -->
     <link rel="stylesheet" href="../../styles/global.css">
-
-    <!-- 2. Componentes Reutilizáveis -->
     <link rel="stylesheet" href="../../components/input.css">
     <link rel="stylesheet" href="../../components/button.css">
     <link rel="stylesheet" href="../../styles/validar-senhas.css">
-    
-    <!-- 3. Estilo Específico desta Página -->
+    <link rel="stylesheet" href="../cadastro_usuario/cadastro_usuario.css">
     <link rel="stylesheet" href="nova_senha.css">
-
+    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 
 <body>
+    <header class="cabecalho1">
+        <div class="logo-titulo">
+            <div class="portal-logo" aria-hidden="true">
+                <i data-lucide="heart" fill="#ffffff" color="#ffffff" size="28"></i>
+            </div>
+            <div class="portal-titulo">
+                <h1>Doa Fácil</h1>
+                <p>Conectando doações e necessidades</p>
+            </div>
+        </div>
+        <nav class="acoes-header" aria-label="Navegação principal">
+            <a href="../minha_conta/minha_conta.html" class="btn-icone botao-entrar">
+                Minha conta
+            </a>
+            <a href="../home/home.html" class="btn-icone" aria-label="Página inicial">
+                <i data-lucide="house" aria-hidden="true"></i>
+            </a>
+        </nav>
+    </header>
+
     <main class="tela-atualiza-senha">
         <h1 class="tela-atualiza-senha__title">Atualização de senha</h1>
+        <p class="tela-atualiza-senha__descricao">
+            Escolha uma senha segura para proteger sua conta.
+        </p>
 
         <form id="atualiza-senha-form">
             <div class="label-campo">
@@ -34,8 +51,10 @@
                         type="password" 
                         id="nova-senha" 
                         class="input-campo" 
+                        minlength="8"
+                        maxlength="255"
                         required
-                        autocomplete="current-password"
+                        autocomplete="new-password"
                     >
 
                     <button type="button" class="botao-visualiza" aria-label="Mostrar senha">
@@ -48,14 +67,16 @@
             </div>
 
             <div class="label-campo">
-                <label for="atualiza-senha">Confirme senha</label>
+                <label for="confirma-senha">Confirme a nova senha</label>
                 <div class="campo-container">
                     <input 
                         type="password" 
                         id="confirma-senha" 
                         class="input-campo" 
+                        minlength="8"
+                        maxlength="255"
                         required
-                        autocomplete="current-password"
+                        autocomplete="new-password"
                     >
 
                     <button type="button" class="botao-visualiza" aria-label="Mostrar senha">
@@ -79,12 +100,14 @@
 
             <div class="tela-atualiza-senha__botoes">
                 <button type="submit" id="botao-salvar" class="botao-primario" disabled>Salvar senha</button>
-                <button type="submit" id="botao-cancelar" class="botao-primario">Cancelar</button>
+                <button type="button" id="botao-cancelar" class="botao-primario">Cancelar</button>
             </div>
 
+            <p id="mensagem-atualiza-senha" class="mensagem-atualiza-senha" role="status" aria-live="polite"></p>
         </form>
 
     </main>
-</body>
 
-<script src="../../utils/validar_senha.js"></script>
+    <script src="../../utils/validar_senha.js" type="module"></script>
+    <script src="./nova_senha.js" type="module"></script>
+</body>

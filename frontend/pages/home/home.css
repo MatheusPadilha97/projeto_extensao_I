@@ -28,13 +28,6 @@ body {
   );
   color: #0f172a;
   background-attachment: fixed;
-  font-family:
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Roboto,
-    sans-serif;
   color: var(--branco);
 
   display: flex;
@@ -507,6 +500,19 @@ button {
   padding: 0;
   text-align: left;
   font-weight: 600;
+}
+
+.card-ver-detalhes {
+  display: inline-block;
+  margin: 0 0 12px;
+  color: var(--verde-vivo);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.card-ver-detalhes:hover {
+  text-decoration: underline;
 }
 
 .card-local:hover {

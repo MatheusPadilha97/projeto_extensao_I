@@ -1,5 +1,6 @@
 import { chamarApi } from "../../services/api.js";
 import { supabase } from "../../services/supabase-client.js";
+import "../../services/notificacoes.js";
 
 const imagensInput = document.getElementById('imagens');
 const previewContainer = document.getElementById('preview-container');
@@ -29,6 +30,9 @@ supabase.auth.onAuthStateChange(() => configurarSessaoNoCabecalho());
 imagensInput.addEventListener('change', (e) => {
   const arquivos = Array.from(e.target.files);
 
+  const invalidos = arquivos.filter(arquivo =>
+    arquivo.size > 5 * 1024 * 1024 || !arquivo.type.startsWith('image/')
+  );
   const validos = arquivos.filter(arquivo => {
     const tamanhoOk = arquivo.size <= 5 * 1024 * 1024;
     const tipoOk = arquivo.type.startsWith('image/');
@@ -36,6 +40,9 @@ imagensInput.addEventListener('change', (e) => {
   });
 
   arquivosSelecionados = validos;
+  mensagem.textContent = invalidos.length
+    ? 'Algumas imagens foram ignoradas. Selecione arquivos de imagem de até 5 MB.'
+    : '';
   renderPreview();
 });
 
@@ -67,7 +74,13 @@ function renderPreview() {
 
 formulario.addEventListener('submit', async (e) => {
   e.preventDefault();
-  mensagem.textContent = '';
+  mensagem.textContent = arquivosSelecionados.length
+    ? 'Publicando anúncio e enviando imagens...'
+    : 'Publicando anúncio...';
+  const botaoPublicar = formulario.querySelector('button[type="submit"]');
+  botaoPublicar.disabled = true;
+  let anuncioIdCriado = null;
+  const caminhosImagens = [];
 
   const dados = {
     titulo: document.getElementById('titulo').value.trim(),
@@ -80,10 +93,39 @@ formulario.addEventListener('submit', async (e) => {
   };
 
   try {
-    await chamarApi('/anuncios', {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (!session) throw new Error('Faça login novamente para publicar o anúncio.');
+
+    const anuncioCriado = await chamarApi('/anuncios', {
       method: 'POST',
       body: JSON.stringify(dados)
     });
+    anuncioIdCriado = anuncioCriado.id;
+
+    for (const [indice, arquivo] of arquivosSelecionados.entries()) {
+      const extensao = arquivo.name.split('.').pop().toLowerCase()
+        .replace(/[^a-z0-9]/g, '') || 'img';
+      const nomeUnico = globalThis.crypto?.randomUUID
+        ? globalThis.crypto.randomUUID()
+        : `${Date.now()}-${indice}-${Math.random().toString(36).slice(2)}`;
+      const caminho = `${session.user.id}/${anuncioIdCriado}/${nomeUnico}.${extensao}`;
+      const { error } = await supabase.storage
+        .from('anuncios')
+        .upload(caminho, arquivo, {
+          cacheControl: '3600',
+          contentType: arquivo.type,
+          upsert: false
+        });
+      if (error) throw error;
+      caminhosImagens.push(caminho);
+    }
+
+    if (caminhosImagens.length) {
+      await chamarApi(`/anuncios/${encodeURIComponent(anuncioIdCriado)}`, {
+        method: 'PATCH',
+        body: JSON.stringify({ imagens: caminhosImagens })
+      });
+    }
 
     mensagem.textContent = 'Doação publicada com sucesso!';
     formulario.reset();
@@ -91,6 +133,34 @@ formulario.addEventListener('submit', async (e) => {
     renderPreview();
     window.location.href = "../home/home.html"
   } catch (erro) {
-    mensagem.textContent = erro.message;
+    const falhasLimpeza = [];
+    if (anuncioIdCriado) {
+      if (caminhosImagens.length) {
+        try {
+          const { error } = await supabase.storage
+            .from('anuncios')
+            .remove(caminhosImagens);
+          if (error) falhasLimpeza.push(error.message);
+        } catch (erroLimpeza) {
+          falhasLimpeza.push(erroLimpeza.message);
+        }
+      }
+
+      try {
+        await chamarApi(`/anuncios/${encodeURIComponent(anuncioIdCriado)}`, {
+          method: 'DELETE'
+        });
+      } catch (erroCancelamento) {
+        falhasLimpeza.push(erroCancelamento.message);
+      }
+    }
+
+    mensagem.textContent = anuncioIdCriado
+      ? `Não foi possível concluir a publicação e o anúncio foi cancelado: ${erro.message}`
+      : erro.message;
+    if (falhasLimpeza.length) {
+      mensagem.textContent += ` A limpeza automática também falhou: ${falhasLimpeza.join('; ')}`;
+    }
+    botaoPublicar.disabled = false;
   }
 });

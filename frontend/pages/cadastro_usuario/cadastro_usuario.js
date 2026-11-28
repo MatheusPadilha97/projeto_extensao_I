@@ -1,15 +1,52 @@
 const formulario = document.getElementById('cadastro-form');
-const modal = document.getElementById('modal-alerta');
-const textoAlerta = document.getElementById('texto-alerta');
-const botaoFecharModal = document.getElementById('botao-fechar-modal');
 
-function exibirMensagem (texto) {
-    textoAlerta.textContent = texto;
-    modal.classList.remove('oculto');
+if (window.lucide) {
+    window.lucide.createIcons();
 }
 
-botaoFecharModal.onclick = () => {
-    modal.classList.add('oculto');
+function exibirMensagem (texto) {
+    window.alert(texto);
+}
+
+function formatarErroCadastro(detalhe) {
+    if (typeof detalhe === 'string') {
+        return detalhe;
+    }
+
+    if (Array.isArray(detalhe)) {
+        return detalhe.map((erro) => {
+            if (typeof erro === 'string') {
+                return erro;
+            }
+
+            if (!erro || typeof erro !== 'object') {
+                return 'Dados inválidos';
+            }
+
+            const campo = Array.isArray(erro.loc)
+                ? erro.loc.filter((parte) => parte !== 'body').join('.')
+                : '';
+            const mensagem = erro.msg || erro.message;
+
+            if (typeof mensagem !== 'string') {
+                return 'Dados inválidos';
+            }
+
+            return campo ? `${campo}: ${mensagem}` : mensagem;
+        }).join('; ');
+    }
+
+    if (detalhe && typeof detalhe === 'object') {
+        const mensagem = [
+            detalhe.message,
+            detalhe.mensagem,
+            detalhe.error_description
+        ].find((valor) => typeof valor === 'string');
+
+        return mensagem || 'O servidor retornou um erro inesperado.';
+    }
+
+    return 'Não foi possível realizar o cadastro.';
 }
 
 formulario.addEventListener('submit', async function(evento) {
@@ -40,17 +77,10 @@ formulario.addEventListener('submit', async function(evento) {
         if (resposta.ok) {
             exibirMensagem("Cadastro realizado com sucesso!");
             formulario.reset();
-
-            botaoFecharModal.onclick = () => {
-                window.location.href = '../login/login.html';
-            };
+            window.location.href = '../login/login.html';
         } else {
-            const dadosErro = await resposta.json()
-            exibirMensagem(`Atenção: ${dadosErro.detail}`)
-
-            botaoFecharModal.onclick = () => {
-                modal.classList.add('oculto');
-            };
+            const dadosErro = await resposta.json().catch(() => null);
+            exibirMensagem(`Atenção: ${formatarErroCadastro(dadosErro?.detail ?? dadosErro?.message)}`);
         }
 
     } catch (erro) {

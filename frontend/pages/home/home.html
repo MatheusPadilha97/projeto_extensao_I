@@ -4,6 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Doa Fácil | Portal de Doações</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../styles/global.css" />
+    <link rel="stylesheet" href="../../styles/notificacoes.css" />
     <link rel="stylesheet" href="home.css" />
     <!-- Ícones Lucide -->
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -45,8 +53,10 @@
 
         <button
           id="notificacoes-home"
+          type="button"
           class="btn-icone apenas-logado"
           aria-label="Notificações"
+          aria-expanded="false"
           hidden
         >
           <svg
@@ -62,7 +72,7 @@
             <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
             <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
           </svg>
-          <span class="badge-notificacao">3</span>
+          <span class="badge-notificacao" hidden></span>
         </button>
 
         <!-- Ícone de Chat -->

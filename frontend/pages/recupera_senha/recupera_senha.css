@@ -60,6 +60,14 @@
     font-size: 0.85rem;
 }
 
+#mensagem-resposta.sucesso {
+    color: #b7ffc5;
+}
+
+#mensagem-resposta.erro {
+    color: #ffd1d1;
+}
+
 #mensagem-resposta svg {
     flex-shrink: 0;
 }

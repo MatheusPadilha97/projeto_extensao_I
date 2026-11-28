@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cadastro de Doação</title>
   <link rel="stylesheet" href="cadastro_doacao.css">
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="../../styles/notificacoes.css">
   <script src="cadastro_doacao.js" type="module" defer></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
   <header class="cabecalho1">
@@ -34,8 +35,10 @@
 
         <button
           id="notificacoes-home"
+          type="button"
           class="btn-icone apenas-logado"
           aria-label="Notificações"
+          aria-expanded="false"
           hidden
         >
           <svg
@@ -51,7 +54,7 @@
             <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
             <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
           </svg>
-          <span class="badge-notificacao">3</span>
+          <span class="badge-notificacao" hidden></span>
         </button>
 
         <!-- Ícone de Chat -->

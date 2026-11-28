@@ -1,46 +1,41 @@
-const campoEmail = document.getElementById('email-usuario');
-const botaoRecuperar = document.getElementById('botao-recuperar');
-const formulario = document.getElementById('recupera-senha-form');
-const respostaTela = document.getElementById('mensagem-resposta');
+import { supabase } from "../../services/supabase-client.js";
+import { traduzirErroAuth } from "../../services/auth-ui.js";
 
-campoEmail.addEventListener('input', function() {
-    botaoRecuperar.disabled = (campoEmail.value == "" || !campoEmail.checkValidity());
+const campoEmail = document.getElementById("email-usuario");
+const botaoRecuperar = document.getElementById("botao-recuperar");
+const formulario = document.getElementById("recupera-senha-form");
+const respostaTela = document.getElementById("mensagem-resposta");
+
+campoEmail.addEventListener("input", () => {
+  botaoRecuperar.disabled =
+    campoEmail.value.trim() === "" || !campoEmail.checkValidity();
 });
 
-formulario.addEventListener('submit', async function(evento) {
-    evento.preventDefault();
+formulario.addEventListener("submit", async (evento) => {
+  evento.preventDefault();
+  const email = campoEmail.value.trim();
+  botaoRecuperar.disabled = true;
+  respostaTela.textContent = "";
+  respostaTela.className = "";
 
-    try {
-        const resposta = await fetch('http://localhost:5000/api/recuperar-senha', {
-            method: 'POST',
-            headers: {
-                'Content-type': 'application/json'
-            },
-            body: JSON.stringify({email: campoEmail.value})
-        });
-        const dados = await resposta.json();
+  try {
+    const redirectTo = new URL(
+      "../nova_senha/nova_senha.html",
+      window.location.href
+    ).href;
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo,
+    });
+    if (error) throw error;
 
-        let iconeSvg = "";
-
-        if (resposta.ok) {
-            iconeSvg = `<svg width="24" height="24" viewBox="0 0 24 24" fill="#3B82F6" xmlns="http://www.w3.org/2000/svg">
-                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-            </svg>`;
-        } else {
-            iconeSvg = `<svg width="24" height="24" viewBox="0 0 24 24" fill="#EF4444" xmlns="http://www.w3.org/2000/svg">
-                <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
-            </svg>`;
-        }
-        
-        respostaTela.innerHTML =  `${iconeSvg} <span>${dados.mensagem}</span>`;
-
-    } catch (erro) {
-        const iconeErro = `<svg width="24" height="24" viewBox="0 0 24 24" fill="#EF4444" xmlns="http://www.w3.org/2000/svg">
-            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
-        </svg>`;
-        respostaTela.innerHTML = `${iconeErro} <span>Erro ao conectar com o servidor. Tente novamente mais tarde.</span>`;
-    } finally {
-        botaoRecuperar.disabled = false;
-    }
+    respostaTela.textContent =
+      "Se houver uma conta associada a este e-mail, você receberá um link para redefinir a senha.";
+    respostaTela.classList.add("sucesso");
+  } catch (erro) {
+    respostaTela.textContent =
+      `Não foi possível solicitar a recuperação: ${traduzirErroAuth(erro)}`;
+    respostaTela.classList.add("erro");
+  } finally {
+    botaoRecuperar.disabled = !campoEmail.checkValidity();
+  }
 });
-

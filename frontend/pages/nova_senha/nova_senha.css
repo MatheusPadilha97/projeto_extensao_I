@@ -1,6 +1,11 @@
+body {
+    justify-content: start;
+}
+
 .tela-atualiza-senha {
     width: 90%;
-    max-width: 400px;
+    max-width: 600px;
+    margin: 48px auto;
     padding: 40px 30px;
     background: rgba(255, 255, 255, 0.1);
     backdrop-filter: blur(10px);
@@ -10,9 +15,18 @@
 }
 
 .tela-atualiza-senha__title {
-    margin-bottom: 40px;
+    margin-bottom: 8px;
     font-size: 1.8rem;
     font-weight: 600;
+}
+
+.tela-atualiza-senha__descricao {
+    margin-bottom: 28px;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.tela-atualiza-senha form {
+    text-align: left;
 }
 
 .tela-cadastro__field {
@@ -31,4 +45,37 @@
     align-items: center;
     margin-top: 20px;
     gap: 15px;
+}
+
+.tela-atualiza-senha__botoes .botao-primario {
+    flex: 1;
+    width: auto;
+}
+
+.mensagem-atualiza-senha {
+    margin-top: 16px;
+    text-align: center;
+}
+
+.mensagem-atualiza-senha.erro {
+    color: #ffd1d1;
+}
+
+.mensagem-atualiza-senha.sucesso {
+    color: #b7ffc5;
+}
+
+@media (max-width: 600px) {
+    .tela-atualiza-senha {
+        margin: 28px auto;
+        padding: 30px 20px;
+    }
+
+    .tela-atualiza-senha__botoes {
+        flex-direction: column;
+    }
+
+    .tela-atualiza-senha__botoes .botao-primario {
+        width: 100%;
+    }
 }
