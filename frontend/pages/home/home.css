@@ -337,6 +337,21 @@ button {
   gap: 10px;
 }
 
+.cabecalho1-botoes {
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cabecalho1-botoes h2 {
+  color: #1a1a1a;
+  font-size: 1.2rem;
+}
+
+.mensagem-anuncios {
+  color: #555;
+  font-size: 0.85rem;
+}
+
 .btn-action,
 .tab {
   padding: 8px 18px;
@@ -421,6 +436,17 @@ button {
   display: block;
 }
 
+.card-media--sem-imagem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+}
+
+.card-ilustracao {
+  font-size: 3rem;
+}
+
 .legenda-imagem-card {
   position: absolute;
   top: 10px;
@@ -485,6 +511,11 @@ button {
 
 .card-local:hover {
   text-decoration: underline;
+}
+
+.card-local:disabled {
+  color: #777;
+  cursor: default;
 }
 
 /* Rodapé */

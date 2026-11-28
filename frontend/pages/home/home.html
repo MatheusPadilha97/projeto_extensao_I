@@ -23,9 +23,11 @@
         <i data-lucide="search" color="#0f172a"></i>
         <div class="barra-pesquisa">
           <input
-            type="text"
+            type="search"
+            id="pesquisa-anuncios"
             class="search-input"
-            placeholder="Pesquisar itens para doação no bairro..."
+            placeholder="Pesquisar por título ou categoria"
+            aria-label="Pesquisar anúncios por título ou categoria"
           />
         </div>
       </div>
@@ -140,13 +142,6 @@
               width="20"
             />Início</a
           >
-          <a href="#" class="item-menu"
-            ><img
-              src="../../icones/procurar.svg"
-              alt="Ícone procurar"
-              width="20"
-            />Buscar</a
-          >
           <a
             href="../cadastro_doacao/cadastro_doacao.html"
             class="item-menu apenas-logado"
@@ -199,56 +194,49 @@
 
             <div class="submenu-categorias" id="submenuCategorias">
               <a
-                href="../listagem_categoria/listagem_categoria.html"
-                >Alimentos</a
-              >
-              <a
-                href="../listagem_categoria/listagem_categoria.html"
+                href="#anuncios"
+                data-categoria="Animais de estimação"
                 >Animais de estimação</a
               >
               <a
-                href="../listagem_categoria/listagem_categoria.html"
-                >Artigos infantis</a
+                href="#anuncios"
+                data-categoria="Brinquedos"
+                >Brinquedos</a
               >
               <a
-                href="../listagem_categoria/listagem_categoria.html"
-                >Casa, decoração e utensílios</a
+                href="#anuncios"
+                data-categoria="Eletrodomésticos"
+                >Eletrodomésticos</a
               >
               <a
-                href="../listagem_categoria/listagem_categoria.html"
-                >Eletro</a
+                href="#anuncios"
+                data-categoria="Ferramentas"
+                >Ferramentas</a
               >
               <a
-                href="../listagem_categoria/listagem_categoria.html"
-                >Esportes</a
-              >
-              <a
-                href="../listagem_categoria/listagem_categoria.html"
-                >Higiene e limpeza</a
-              >
-              <a
-                href="../listagem_categoria/listagem_categoria.html"
-                >Informática</a
-              >
-              <a
-                href="../listagem_categoria/listagem_categoria.html"
-                >Material escolar</a
-              >
-              <a
-                href="../listagem_categoria/listagem_categoria.html"
-                >Moda e beleza</a
-              >
-              <a
-                href="../listagem_categoria/listagem_categoria.html"
+                href="#anuncios"
+                data-categoria="Móveis"
                 >Móveis</a
               >
               <a
-                href="../listagem_categoria/listagem_categoria.html"
-                >Música</a
+                href="#anuncios"
+                data-categoria="Roupas"
+                >Roupas</a
               >
               <a
-                href="../listagem_categoria/listagem_categoria.html"
-                >Papelaria</a
+                href="#anuncios"
+                data-categoria="Informática"
+                >Informática</a
+              >
+              <a
+                href="#anuncios"
+                data-categoria="Utensílios"
+                >Utensílios</a
+              >
+              <a
+                href="#anuncios"
+                data-categoria="Outros"
+                >Outros</a
               >
             </div>
           </div>
@@ -258,164 +246,18 @@
       <!-- --- Conteúdo Principal do Site --- -->
       <main class="conteudo-principal">
         <!-- Header do Portal de Doações -->
-        <div class="cabecalho1-botoes">
-          <button class="btn-action active">Oferecendo</button>
-          <button class="btn-action">Precisando</button>
-          <button class="btn-action" onclick="abrirMapaGeral()">
-            Ver Mapa
+        <div class="cabecalho1-botoes" id="anuncios">
+          <h2 id="titulo-anuncios">Anúncios disponíveis</h2>
+          <button type="button" class="btn-action" id="limpar-filtro">
+            Todas as categorias
           </button>
         </div>
+        <p class="mensagem-anuncios" id="mensagem-anuncios" role="status" aria-live="polite">
+          Carregando anúncios...
+        </p>
 
         <!-- Grade de Doações (3 Colunas) -->
-        <div class="grade-doacoes">
-          <!-- Cartão 1 -->
-          <article class="card">
-            <div class="card-media">
-              <span class="legenda-imagem-card">Doação</span>
-              <img
-                src="https://static.vecteezy.com/ti/fotos-gratis/p1/24773087-tecido-la-casaco-sueter-multi-colori-e-elegante-gerado-de-ai-gratis-foto.jpg"
-                alt="Casaco de Lã Infantil"
-              />
-            </div>
-            <div class="card-corpo">
-              <div>
-                <div class="card-categoria">Vestuário</div>
-                <h2 class="card-titulo">Casaco de Lã Infantil (Tamanho 6)</h2>
-                <p class="card-descricao">
-                  Em ótimo estado de conservação, bem quentinho para o inverno.
-                </p>
-              </div>
-              <button
-                class="card-local"
-                onclick="
-                  abrirLocalizacao('Esplanada da Restinga, Porto Alegre - RS')
-                "
-              >
-                <i data-lucide="map-pin" size="14"></i> Próximo à Esplanada da
-                Restinga
-              </button>
-            </div>
-          </article>
-
-          <!-- Cartão 2 -->
-          <article class="card">
-            <div class="card-media">
-              <span class="legenda-imagem-card">Doação</span>
-              <img
-                src="https://static.vecteezy.com/ti/fotos-gratis/p1/74220624-rustico-de-madeira-mesa-com-outono-folhas-e-dramatico-luz-gratis-foto.jpg"
-                alt="Mesa de Madeira"
-              />
-            </div>
-            <div class="card-corpo">
-              <div>
-                <div class="card-categoria">Móveis</div>
-                <h2 class="card-titulo">Mesa de Madeira com 4 Cadeiras</h2>
-                <p class="card-descricao">
-                  Possui marcas de uso mas está bem firme. Precisa retirar no
-                  local.
-                </p>
-              </div>
-              <button
-                class="card-local"
-                onclick="
-                  abrirLocalizacao('CTG Sinuelo da Restinga, Porto Alegre - RS')
-                "
-              >
-                <i data-lucide="map-pin" size="14"></i> Perto do CTG Sinuelo da
-                Restinga
-              </button>
-            </div>
-          </article>
-
-          <!-- Cartão 3 -->
-          <article class="card">
-            <div class="card-media">
-              <span class="legenda-imagem-card">Doação</span>
-              <img
-                src="https://static.vecteezy.com/ti/fotos-gratis/p1/47005616-escritorio-suprimentos-dentro-cartao-caixa-gratis-foto.jpg"
-                alt="Materiais Escolares"
-              />
-            </div>
-            <div class="card-corpo">
-              <div>
-                <div class="card-categoria">Educação</div>
-                <h2 class="card-titulo">Kit de material escolar</h2>
-                <p class="card-descricao">
-                  Material em bom estado. Ideal para estudantes da rede pública.
-                </p>
-              </div>
-              <button
-                class="card-local"
-                onclick="
-                  abrirLocalizacao('Escola Ildo Meneghetti, Porto Alegre - RS')
-                "
-              >
-                <i data-lucide="map-pin" size="14"></i> Próximo à Escola Ildo
-                Meneghetti
-              </button>
-            </div>
-          </article>
-
-          <!-- Cartão 4 -->
-          <article class="card">
-            <div class="card-media">
-              <span class="legenda-imagem-card">Doação</span>
-              <img
-                src="https://static.vecteezy.com/ti/fotos-gratis/p2/36729020-ai-gerado-a-caro-microondas-forno-gratis-foto.jpg"
-                alt="Microondas Consul"
-              />
-            </div>
-            <div class="card-corpo">
-              <div>
-                <div class="card-categoria">Eletrodomésticos</div>
-                <h2 class="card-titulo">Microondas Consul</h2>
-                <p class="card-descricao">
-                  Funcionando perfeitamente. Possui pequenos detalhes estéticos
-                  na porta.
-                </p>
-              </div>
-              <button
-                class="card-local"
-                onclick="
-                  abrirLocalizacao('Vila Nova Restinga, Porto Alegre - RS')
-                "
-              >
-                <i data-lucide="map-pin" size="14"></i> Vila Nova Restinga
-              </button>
-            </div>
-          </article>
-
-          <!-- Cartão 5 -->
-          <article class="card">
-            <div class="card-media">
-              <span class="legenda-imagem-card">Doação</span>
-              <img
-                src="https://static.vecteezy.com/ti/fotos-gratis/p1/71559716-construcao-materiais-tijolos-tubos-cascalho-em-uma-construcao-local-gratis-foto.jpeg"
-                alt="Tijolos"
-              />
-            </div>
-            <div class="card-corpo">
-              <div>
-                <div class="card-categoria">Móveis</div>
-                <h2 class="card-titulo">Tijolos</h2>
-                <p class="card-descricao">
-                  Material pode ser reutilizado. Precisa retirar no local.
-                </p>
-              </div>
-              <button
-                class="card-local"
-                onclick="
-                  abrirLocalizacao(
-                    'Instituto Federal da Restinga, Porto Alegre - RS',
-                  )
-                "
-              >
-                <i data-lucide="map-pin" size="14"></i> Perto do Instituto
-                Federal da Restinga
-              </button>
-            </div>
-          </article>
-        </div>
+        <div class="grade-doacoes" id="grade-doacoes"></div>
       </main>
     </div>
 
