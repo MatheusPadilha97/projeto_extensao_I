@@ -15,6 +15,11 @@ botaoFecharModal.onclick = () => {
 formulario.addEventListener('submit', async function(evento) {
     evento.preventDefault();
 
+    if (!document.getElementById('aceite-termo').checked) {
+        exibirMensagem('É necessário ler e aceitar o Termo de Responsabilidade para realizar o cadastro.');
+        return;
+    }
+
     try {
         const dadosUsuario = {
             nome: document.getElementById('nome-completo').value,
