@@ -1,6 +1,6 @@
 import uuid
-from fastapi import APIRouter, Depends, HTTPException
-from sqlalchemy import select, update
+from fastapi import APIRouter, Depends, HTTPException, Query
+from sqlalchemy import select, text, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.db import get_session
@@ -19,6 +19,26 @@ TRANSICOES = {
     "concluido": set(),
     "cancelado": set(),
 }
+
+
+@router.get("")
+async def listar_anuncios(
+    categoria: str | None = Query(default=None, max_length=60),
+    db: AsyncSession = Depends(get_session),
+):
+    consulta = """
+        select id, titulo, descricao, cidade, bairro, status, publicado_em,
+               categoria, estado_conservacao, quantidade, doador_id, doador_nome
+        from anuncios_publicos
+    """
+    parametros = {}
+    if categoria:
+        consulta += " where categoria = :categoria"
+        parametros["categoria"] = categoria
+    consulta += " order by publicado_em desc"
+
+    resultado = await db.execute(text(consulta), parametros)
+    return [dict(linha) for linha in resultado.mappings().all()]
 
 
 async def _anuncio_do_doador(anuncio_id: uuid.UUID, pessoa_id: uuid.UUID, db: AsyncSession) -> Anuncio:
