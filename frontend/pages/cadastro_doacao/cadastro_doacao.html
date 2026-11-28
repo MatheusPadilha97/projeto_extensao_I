@@ -5,9 +5,121 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cadastro de Doação</title>
   <link rel="stylesheet" href="cadastro_doacao.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
   <script src="cadastro_doacao.js" type="module" defer></script>
 </head>
 <body>
+  <header class="cabecalho1">
+      <div class="logo-titulo">
+        <div class="portal-logo">
+          <i data-lucide="heart" fill="#ffffff" color="#ffffff" size="28"></i>
+        </div>
+        <div class="portal-titulo">
+          <h1>Doa Fácil</h1>
+          <p>Conectando doações e necessidades</p>
+        </div>
+      </div>
+      </div>
+
+      <!-- Ações do cabeçalho -->
+      <div class="acoes-header">
+        <a
+          id="entrar-home"
+          href="../login/login.html"
+          class="btn-icone botao-entrar"
+          aria-label="Entrar"
+        >
+          Entrar
+        </a>
+
+        <button
+          id="notificacoes-home"
+          class="btn-icone apenas-logado"
+          aria-label="Notificações"
+          hidden
+        >
+          <svg
+            class="icone-svg"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="badge-notificacao">3</span>
+        </button>
+
+        <!-- Ícone de Chat -->
+        <!-- <a
+          id="chat-home"
+          href="../../../chat/frontend/index.html"
+          class="btn-icone apenas-logado"
+          aria-label="Chat"
+          hidden
+        > -->
+          <!-- <svg
+            class="icone-svg"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+            ></path>
+          </svg>
+        </a> -->
+
+        <!-- Ícone de Minha Conta -->
+        <a
+          id="conta-home"
+          href="../minha_conta/minha_conta.html"
+          class="btn-icone apenas-logado"
+          aria-label="Minha Conta"
+          hidden
+        >
+          <svg
+            class="icone-svg"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </a>
+
+        <a href="../home/home.html" class="btn-icone" aria-label="Página inicial">
+          <svg
+            class="icone-svg"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 10.5 12 3l9 7.5"></path>
+            <path d="M5 9.5V20h14V9.5"></path>
+            <path d="M9 20v-7h6v7"></path>
+          </svg>
+        </a>
+      </div>
+    </header>
+
   <main class="conteudo">
     <section class="cartao">
       <div class="cabecalho-cartao">

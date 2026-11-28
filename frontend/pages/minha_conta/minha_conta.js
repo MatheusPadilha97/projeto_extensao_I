@@ -326,7 +326,7 @@ document.getElementById("botao-sair").addEventListener("click", async () => {
 
       // 3. Redireciona o usuário para a página de login ou home
       window.alert("Você saiu da sua conta com sucesso!");
-      window.location.href = "../login/login.html"; // Altere para a sua página de destino
+      window.location.href = "../home/home.html";
       
     } catch (erro) {
       console.error("Erro ao sair:", erro.message);

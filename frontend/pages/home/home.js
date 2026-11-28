@@ -10,6 +10,10 @@ let anunciosCarregados = [];
 let categoriaAnunciosAtual = "";
 let carregandoAnuncios = false;
 
+if (pesquisaAnuncios) {
+  pesquisaAnuncios.value = new URLSearchParams(window.location.search).get("q") ?? "";
+}
+
 if (window.lucide) {
   window.lucide.createIcons();
 }

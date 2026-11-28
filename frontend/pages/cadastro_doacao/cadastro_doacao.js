@@ -1,10 +1,30 @@
 import { chamarApi } from "../../services/api.js";
+import { supabase } from "../../services/supabase-client.js";
 
 const imagensInput = document.getElementById('imagens');
 const previewContainer = document.getElementById('preview-container');
 const formulario = document.getElementById('form-doacao');
 const mensagem = document.getElementById('mensagem-doacao');
 let arquivosSelecionados = [];
+
+if (window.lucide) {
+  window.lucide.createIcons();
+}
+
+async function configurarSessaoNoCabecalho() {
+  const { data: { session } } = await supabase.auth.getSession();
+  const logado = Boolean(session);
+
+  document.querySelectorAll('.apenas-logado').forEach((elemento) => {
+    elemento.hidden = !logado;
+  });
+
+  const entrar = document.getElementById('entrar-home');
+  if (entrar) entrar.hidden = logado;
+}
+
+configurarSessaoNoCabecalho();
+supabase.auth.onAuthStateChange(() => configurarSessaoNoCabecalho());
 
 imagensInput.addEventListener('change', (e) => {
   const arquivos = Array.from(e.target.files);
@@ -69,6 +89,7 @@ formulario.addEventListener('submit', async (e) => {
     formulario.reset();
     arquivosSelecionados = [];
     renderPreview();
+    window.location.href = "../home/home.html"
   } catch (erro) {
     mensagem.textContent = erro.message;
   }
