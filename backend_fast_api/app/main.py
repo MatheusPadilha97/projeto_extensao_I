@@ -20,8 +20,7 @@ app = FastAPI(title="API de Doações", version="0.1.0",
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "http://127.0.0.1:5500",
-        "http://localhost:5500"
+        "https://matheuspadilha97.github.io"
     ],  # Os endereços do seu front-end que têm permissão
     allow_credentials=True,
     allow_methods=["*"],  # Permite todos os métodos (POST, GET, etc.)
