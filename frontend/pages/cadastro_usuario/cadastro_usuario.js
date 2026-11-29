@@ -66,7 +66,7 @@ formulario.addEventListener('submit', async function(evento) {
             senha: document.getElementById('nova-senha').value
         }
 
-        const resposta = await fetch('http://127.0.0.1:8000/usuarios/cadastro', {
+        const resposta = await fetch('https://projeto-extensao-i.onrender.com/usuarios/cadastro', {
             method: 'POST',
             headers: {
                 'Content-type': 'application/json'

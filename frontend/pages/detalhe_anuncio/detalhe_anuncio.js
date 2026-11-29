@@ -1,7 +1,7 @@
 import { chamarApi } from "../../services/api.js";
 import { supabase } from "../../services/supabase-client.js";
 
-const API_URL = "http://localhost:8000";
+const API_URL = "https://projeto-extensao-i.onrender.com";
 const mensagemCarregamento = document.getElementById("mensagem-carregamento");
 const conteudoAnuncio = document.getElementById("conteudo-anuncio");
 const formularioInteresse = document.getElementById("form-interesse");

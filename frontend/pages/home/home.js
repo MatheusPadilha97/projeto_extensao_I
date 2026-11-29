@@ -1,7 +1,7 @@
 import { supabase } from "../../services/supabase-client.js";
 import "../../services/notificacoes.js";
 
-const API_URL = "http://localhost:8000";
+const API_URL = "https://projeto-extensao-i.onrender.com";
 const gradeAnuncios = document.getElementById("grade-doacoes");
 const mensagemAnuncios = document.getElementById("mensagem-anuncios");
 const tituloAnuncios = document.getElementById("titulo-anuncios");

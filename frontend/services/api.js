@@ -1,6 +1,6 @@
 import { supabase } from "./supabase-client.js";
 
-const API_URL = "http://localhost:8000";    // em produção, o endereço do FastAPI hospedado
+const API_URL = "https://projeto-extensao-i.onrender.com";
 
 export async function chamarApi(caminho, opcoes = {}) {
   // getSession devolve a sessão atual e renova o token se ele já expirou
