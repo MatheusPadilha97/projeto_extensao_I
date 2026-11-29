@@ -1,0 +1,262 @@
+/* Ajustes responsivos compartilhados por todas as telas do portal. */
+html {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img,
+svg,
+canvas,
+video {
+  max-width: 100%;
+}
+
+.cabecalho1 {
+  min-width: 0;
+}
+
+.container-principal,
+.conteudo,
+.cartao,
+.tela-cadastro,
+.painel-card,
+.conteudo-principal {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .cabecalho1 {
+    flex-wrap: wrap;
+  }
+
+  .cabecalho-pesquisa {
+    order: 3;
+    width: 100%;
+    max-width: none;
+  }
+
+  .container-principal {
+    flex-direction: column;
+    padding-inline: 16px;
+  }
+
+  .menu-lateral {
+    width: 100%;
+  }
+
+  .nav-menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .grupo-categorias,
+  .grupo-minhaconta {
+    width: 100%;
+  }
+
+  .grade-doacoes,
+  .grade-indicadores,
+  .grade-inferior,
+  .grade-anuncios,
+  .grade-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .conteudo-principal,
+  .conteudo,
+  .tela-cadastro {
+    width: min(100%, 720px);
+  }
+
+  .tela-cadastro__linha,
+  .formulario-linha,
+  .linha-formulario {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    align-items: stretch;
+  }
+
+  .cabecalho1 {
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+  }
+
+  .logo-titulo {
+    min-width: 0;
+  }
+
+  .portal-titulo h1 {
+    font-size: 1.05rem;
+  }
+
+  .portal-titulo p {
+    display: none;
+  }
+
+  .acoes-header {
+    gap: 4px;
+  }
+
+  .cabecalho-pesquisa {
+    padding: 8px;
+  }
+
+  .barra-pesquisa {
+    width: 100%;
+  }
+
+  .search-input {
+    min-height: 42px;
+  }
+
+  .container-principal {
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .menu-lateral {
+    padding: 10px;
+  }
+
+  .nav-menu {
+    gap: 4px;
+  }
+
+  .item-menu,
+  .botao-categorias,
+  .botao-minhaconta {
+    min-height: 44px;
+  }
+
+  .conteudo-principal,
+  .conteudo,
+  .cartao,
+  .tela-cadastro {
+    width: 100%;
+  }
+
+  .conteudo-principal {
+    padding: 16px 12px;
+  }
+
+  .cabecalho1-botoes,
+  .cabecalho-doacao,
+  .cabecalho-cartao,
+  .acoes-formulario,
+  .botoes,
+  .tela-cadastro__botoes {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .cabecalho1-botoes {
+    gap: 12px;
+  }
+
+  .tabs,
+  .cabecalho1-botoes .tabs {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .tab,
+  .btn-action,
+  .botao,
+  .tela-cadastro__botoes .botao,
+  .acoes-formulario .botao {
+    min-height: 44px;
+  }
+
+  .grade-doacoes,
+  .grade-indicadores,
+  .grade-inferior,
+  .grade-anuncios,
+  .grade-cards,
+  .form-doacao,
+  .grade-opcoes,
+  .detalhes-grade,
+  .campos-perfil,
+  .layout-minha-conta,
+  .grade-categorias {
+    grid-template-columns: 1fr;
+  }
+
+  .card-media {
+    height: clamp(180px, 58vw, 260px);
+  }
+
+  .tela-cadastro,
+  .cartao,
+  .painel-card {
+    border-radius: 14px;
+  }
+
+  .tela-cadastro {
+    margin: 12px;
+  }
+
+  .tela-cadastro {
+    padding: 24px 16px;
+  }
+
+  .tela-cadastro__title {
+    margin-bottom: 24px;
+  }
+
+  .tela-cadastro__linha,
+  .tela-cadastro__botoes,
+  .grupo-opcoes,
+  .linha-opcoes {
+    flex-direction: column;
+  }
+
+  .tela-cadastro__linha > *,
+  .tela-cadastro__botoes > *,
+  .acoes-formulario > * {
+    width: 100%;
+  }
+
+  .tela-cadastro__termo {
+    max-height: 180px;
+  }
+
+  .site-footer,
+  .rodape {
+    padding-inline: 16px;
+  }
+
+  table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  input,
+  textarea,
+  select {
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
